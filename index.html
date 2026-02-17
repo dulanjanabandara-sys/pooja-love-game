@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja My Love</title>
+
+<style>
+body{
+margin:0;
+text-align:center;
+font-family:Arial;
+background:linear-gradient(to right,#ff9a9e,#fecfef);
+overflow:hidden;
+color:white;
+}
+
+h1{
+margin-top:60px;
+font-size:28px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:25px;
+margin:15px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4d6d;
+position:absolute;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Pooja 💖</h1>
+<p>"ඔයා මගේ ජීවිතේ ලස්සනම කොටසයි.  
+මගේ සතුටේ හේතුව ඔයායි.  
+මම සදාකාලිකව ඔයාට ආදරෙයි ❤️"</p>
+
+<button id="yes" onclick="love()">YES 💍</button>
+<button id="no" onmouseover="move()">NO 😜</button>
+
+<p id="message"></p>
+
+<audio autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function love(){
+document.getElementById("message").innerHTML="💖 Pooja, You are my forever love 💖";
+}
+
+function move(){
+let x=Math.random()*300;
+let y=Math.random()*500;
+let no=document.getElementById("no");
+no.style.left=x+"px";
+no.style.top=y+"px";
+}
+
+setInterval(function(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},5000);
+},300);
+</script>
+
+</body>
+</html>
